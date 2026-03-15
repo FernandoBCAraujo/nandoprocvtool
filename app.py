@@ -50,7 +50,7 @@ if file1 and file2:
         [c for c in df_ref.columns if c != key_ref]
     )
 
-    if st.button("Executar Cruzamento (Merge)"):
+    if st.button("Executar Cruzamento de dados"):
         if not cols_to_bring:
             st.warning("Selecione pelo menos uma coluna para trazer da tabela de referência.")
         else:
@@ -72,7 +72,11 @@ if file1 and file2:
                 resultado = resultado.drop(columns=[key_ref])
 
             st.success("Cruzamento concluído com sucesso!")
-            st.dataframe(resultado.head(10))
+            # Criamos uma cópia para exibição com o índice ajustado
+            df_exibicao = resultado.head(10).copy()
+            df_exibicao.index = df_exibicao.index + 1
+
+            st.dataframe(df_exibicao)
 
             st.divider()
             st.subheader("📥 Baixar Resultado")
