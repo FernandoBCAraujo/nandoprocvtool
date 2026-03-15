@@ -1,0 +1,23 @@
+# Ambientes Virtuais (Essencial)
+venv/
+.venv/
+env/
+
+# Python (Arquivos de cache e compilados)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Streamlit (Configurações locais e histórico)
+.streamlit/config.toml
+.streamlit/static/
+
+# Excel e Arquivos Temporários (Evita subir seus arquivos de teste/dados)
+*.xlsx
+*.xls
+*.csv
+~$*
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
